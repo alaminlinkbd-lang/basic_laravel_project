@@ -1,0 +1,86 @@
+/* App styling */
+.app_container_name {
+  font-family: sans-serif;
+  text-align: center;
+}
+
+/* Root variables */
+:root {
+  --clr-bg: #eaeaea;
+  --clr-accent: #2dedbd;
+  --clr-dark: #494949;
+}
+
+/* Flying animation for cloned cart item */
+.cart_button_fly_anim_name {
+  z-index: 1;
+  transform-origin: center bottom;
+  transform: scale(1);
+}
+
+/* Cart button styling */
+.header_cart_button_name {
+  font-size: 1.5rem;
+  height: 100%;
+  color: var(--clr-accent);
+  background: rgba(0, 0, 0, 0.2);
+  width: 2em;
+  border-radius: 5px;
+  outline: none;
+  position: relative;
+  box-shadow: inset 0px 6px 3px -3px rgba(0, 0, 0, 0.2);
+}
+
+/* Badge with cart item count */
+.header_cart_button_name[data-count]::after {
+  content: attr(data-count);
+  display: block;
+  position: absolute;
+  font-size: 0.7rem;
+  background: var(--clr-dark);
+  color: var(--clr-accent);
+  font-weight: bold;
+  border-radius: 100px;
+  padding: 0 0.25em;
+  right: 5%;
+  bottom: 5%;
+}
+
+/* Animation when item is added */
+.header_cart_button_name[data-count].cart_count_added_anim_name::after {
+  animation-name: cart_count_shake_anim_name;
+  animation-duration: 0.3s;
+  animation-fill-mode: forwards;
+  animation-timing-function: ease;
+}
+
+@keyframes cart_count_shake_anim_name {
+  0% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  50% {
+    transform: translateY(-50%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Add to cart button */
+.cart_add_button_name {
+  background: var(--clr-accent);
+  width: 2rem;
+  height: 2rem;
+  border: none;
+  border-radius: 100%;
+  color: white;
+  outline: none;
+  box-shadow: 0px 6px 3px -3px rgba(0, 0, 0, 0.2);
+}
+
+.cart_add_button_name:hover {
+  cursor: pointer;
+  opacity: 0.5;
+}
